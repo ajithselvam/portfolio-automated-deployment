@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DevOps Engineer Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+  /* Reset & base */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #eee;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a {
+    color: #00ffd5;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  a:hover {
+    color: #00bfa5;
+  }
+  header {
+    position: fixed;
+    width: 100%;
+    background: rgba(12, 26, 39, 0.85);
+    padding: 20px 40px;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #00ffd5;
+    animation: slideDown 1s ease forwards;
+  }
+  @keyframes slideDown {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  .logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #00ffd5;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+  }
+  nav ul li {
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  nav ul li a {
+    padding: 5px 10px;
+    border-radius: 5px;
+  }
+  nav ul li a:hover, nav ul li a.active {
+    background: #00ffd5;
+    color: #0f2027;
+  }
+
+  main {
+    max-width: 960px;
+    margin: 120px auto 80px auto;
+    padding: 0 20px;
+  }
+
+  section {
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    border-left: 5px solid #00ffd5;
+    padding-left: 15px;
+    color: #00ffd5;
+  }
+  /* About Section with photo */
+  #about {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  #about .photo-container {
+    flex: 0 0 180px;
+    max-width: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 20px #00ffd5aa;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  #about .photo-container.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  #about img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  #about .about-text {
+    flex: 1 1 300px;
+    min-width: 280px;
+  }
+  #about p {
+    font-size: 1.15rem;
+    color: #c7f0e3;
+    line-height: 1.8;
+    margin-top: 20px;
+  }
+  /* Skills */
+  #skills .skill {
+    margin-bottom: 18px;
+  }
+  #skills .skill-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  #skills .skill-bar {
+    position: relative;
+    height: 22px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  #skills .skill-bar-fill {
+    position: absolute;
+    height: 100%;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #00ffd5, #00bfa5);
+    width: 0;
+    transition: width 1.5s ease-out;
+  }
+  /* Projects */
+  #projects .project-card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 15px -3px #00ffd5bb;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+  }
+  #projects .project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 20px -5px #00ffd5ee;
+  }
+  #projects .project-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #00ffd5;
+  }
+  #projects .project-desc {
+    font-size: 1rem;
+    color: #c7f0e3;
+    line-height: 1.5;
+  }
+  /* Contact */
+  #contact p {
+    font-size: 1.1rem;
+    color: #c7f0e3;
+    margin-bottom: 15px;
+  }
+  #contact a {
+    display: inline-block;
+    margin-right: 12px;
+    font-weight: 600;
+    background: #00ffd5;
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: #0f2027;
+    transition: background 0.3s ease;
+  }
+  #contact a:hover {
+    background: #00bfa5;
+  }
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 20px 0;
+    color: #00ffd5;
+    font-weight: 500;
+  }
+  /* Animated rotating gradient text for name */
+  .animated-name {
+    background: linear-gradient(45deg, #00ffd5, #00bfa5, #0ffeff, #00ffd5);
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  /* Intro text typing effect */
+  .typing {
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: #00ffd5;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: .15em solid #00ffd5;
+    letter-spacing: .15em;
+    animation:
+      typing 3s steps(25, end),
+      blink-caret 0.75s step-end infinite;
+    max-width: 20ch;
+  }
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 20ch }
+  }
+  @keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #00ffd5 }
+  }
+  /* Responsive */
+  @media(max-width: 800px) {
+    #about {
+      justify-content: center;
+    }
+  }
+  @media(max-width: 600px) {
+    header {
+      padding: 15px 25px;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    nav ul {
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+    }
+    nav ul li a {
+      width: 100%;
+      display: block;
+    }
+    main {
+      margin: 100px 15px 60px 15px;
+    }
+    #about {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #about .about-text {
+      min-width: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo animated-name">AJITH SELVAM N</div>
+  <nav>
+    <ul>
+      <li><a href="#about" class="nav-link active">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="about" class="section">
+    <div class="photo-container" aria-label="Portrait photo of Your Name">
+      <img src="https://i.pravatar.cc/180" alt="Your Name Photo" />
+    </div>
+    <div class="about-text">
+      <h2>About Me</h2>
+      <p class="typing" aria-label="DevOps Engineer. Problem solver. Cloud enthusiast."></p>
+      <p>I am a passionate DevOps engineer with expertise in automating infrastructure, continuous integration, and cloud solutions. I love building scalable and reliable systems that empower teams to deliver faster and more securely.</p>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="skill">
+      <div class="skill-name">Docker & Kubernetes</div>
+      <div class="skill-bar">
+        <div class="skill-bar-fill" data-fill="90%"></div>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">CI/CD Pipelines (Jenkins, GitHub Actions)</div>
+      <div class="skill-bar">
+        <div class="skill-bar-fill" data-fill="85%"></div>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Cloud (AWS, Azure, GCP)</div>
+      <div class="skill-bar">
+        <div class="skill-bar-fill" data-fill="80%"></div>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Infrastructure as Code (Terraform, Ansible)</div>
+      <div class="skill-bar">
+        <div class="skill-bar-fill" data-fill="75%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="project-card" tabindex="0">
+      <div class="project-title">Automated Kubernetes Cluster Setup</div>
+      <div class="project-desc">Built automated scripts to deploy multi-node Kubernetes clusters with monitoring and autoscaling on AWS, reducing manual deployment time by 75%.</div>
+    </div>
+    <div class="project-card" tabindex="0">
+      <div class="project-title">CI/CD Pipeline for Microservices</div>
+      <div class="project-desc">Created Jenkins pipelines with automated testing and container deployments to Kubernetes, ensuring zero downtime updates.</div>
+    </div>
+    <div class="project-card" tabindex="0">
+      <div class="project-title">Multi-Cloud Infrastructure Management</div>
+      <div class="project-desc">Implemented Terraform modules to provision and manage infrastructure across AWS and Azure with centralized version control.</div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Me</h2>
+    <p>Feel free to reach out via the platforms below:</p>
+    <a href="mailto:assassin.ajith.2020@gmail.com" aria-label="Email me">Email</a>
+    <a href="https://www.linkedin.com/in/ajith-selvam-n-558634251/" target="_blank" rel="noopener" aria-label="LinkedIn profile">LinkedIn</a>
+    <a href="https://github.com/ajithselvam" target="_blank" rel="noopener" aria-label="GitHub profile">GitHub</a>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 AJITH SELVAM N &mdash; DevOps Engineer 
+</footer>
+
+<script>
+  // Scroll reveal for sections and animate skill bars
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.section');
+    const skillFills = document.querySelectorAll('.skill-bar-fill');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const aboutPhoto = document.querySelector('#about .photo-container');
+
+    // Highlight nav link on scroll
+    function highlightNav() {
+      let scrollPos = window.scrollY || window.pageYOffset;
+      sections.forEach(section => {
+        if(scrollPos >= section.offsetTop - 150 && scrollPos < section.offsetTop + section.offsetHeight - 150){
+          navLinks.forEach(link => link.classList.remove('active'));
+          const activeLink = document.querySelector(`nav ul li a[href="#${section.id}"]`);
+          if(activeLink) activeLink.classList.add('active');
+        }
+      });
+    }
+
+    // Reveal sections on scroll
+    function revealOnScroll() {
+      sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+          section.classList.add('visible');
+          // Animate skill bars only once
+          if(section.id === 'skills'){
+            skillFills.forEach(fill => {
+              fill.style.width = fill.getAttribute('data-fill');
+            });
+          }
+          if(section.id === 'about' && aboutPhoto){
+            aboutPhoto.classList.add('visible');
+          }
+        }
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      revealOnScroll();
+      highlightNav();
+    });
+
+    // Initial reveal in case the user reloads mid page
+    revealOnScroll();
+    highlightNav();
+  });
+</script>
+</body>
+</html>
